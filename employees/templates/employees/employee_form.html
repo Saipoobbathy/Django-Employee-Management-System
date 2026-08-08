@@ -1,0 +1,150 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Add Employee - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <div class="card card-custom">
+            <!-- Card Header -->
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0 fw-bold">
+                    <i class="bi bi-person-plus-fill me-2"></i>Add Employee
+                </h4>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                <p class="mb-0">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="row g-3">
+                        <!-- Employee Name -->
+                        <div class="col-md-6">
+                            <label for="{{ form.employee_name.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.employee_name.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.employee_name }}
+                            {% if form.employee_name.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.employee_name.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Department -->
+                        <div class="col-md-6">
+                            <label for="{{ form.department.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.department.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.department }}
+                            {% if form.department.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.department.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Designation -->
+                        <div class="col-md-6">
+                            <label for="{{ form.designation.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.designation.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.designation }}
+                            {% if form.designation.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.designation.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="col-md-6">
+                            <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.email.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.email.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="col-md-4">
+                            <label for="{{ form.phone_number.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.phone_number.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.phone_number.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="col-md-4">
+                            <label for="{{ form.salary.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.salary.label }} (₹) <span class="text-danger">*</span>
+                            </label>
+                            {{ form.salary }}
+                            {% if form.salary.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.salary.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Date of Joining -->
+                        <div class="col-md-4">
+                            <label for="{{ form.date_of_joining.id_for_label }}" class="form-label fw-semibold">
+                                {{ form.date_of_joining.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.date_of_joining }}
+                            {% if form.date_of_joining.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.date_of_joining.errors %}
+                                        <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Form Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary px-4 fw-semibold">
+                            <i class="bi bi-x-circle me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-custom-primary px-4">
+                            <i class="bi bi-check-circle-fill me-1"></i>Save Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

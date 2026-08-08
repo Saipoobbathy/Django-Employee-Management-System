@@ -1,0 +1,58 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Home - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center my-4">
+    <div class="col-lg-10">
+        <!-- Hero Card -->
+        <div class="card card-custom p-4 p-md-5 text-center bg-white">
+            <div class="mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle p-3 mb-3">
+                    <i class="bi bi-person-badge-fill display-4"></i>
+                </div>
+                <h1 class="display-5 fw-bold text-dark mb-3">Employee Management System</h1>
+                <p class="lead text-secondary mx-auto" style="max-width: 650px;">
+                    Manage employee records easily using Django CRUD operations.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-2">
+                <a href="{% url 'employee_create' %}" class="btn btn-custom-primary btn-lg shadow-sm">
+                    <i class="bi bi-person-plus-fill me-2"></i>Add Employee
+                </a>
+                <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary btn-lg shadow-sm fw-semibold">
+                    <i class="bi bi-people-fill me-2"></i>View Employees
+                </a>
+            </div>
+
+            <!-- Stats/Highlights Banner -->
+            <div class="row g-4 mt-5 border-top pt-4">
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <i class="bi bi-database-check text-success fs-2 mb-2 d-block"></i>
+                        <h6 class="fw-bold mb-1">SQLite Database</h6>
+                        <small class="text-muted">Fast & lightweight relational storage</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <i class="bi bi-layers-fill text-primary fs-2 mb-2 d-block"></i>
+                        <h6 class="fw-bold mb-1">Full CRUD Operations</h6>
+                        <small class="text-muted">Create, Read, Update & Delete records</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <i class="bi bi-bootstrap-fill text-purple fs-2 mb-2 d-block" style="color: #6f42c1;"></i>
+                        <h6 class="fw-bold mb-1">Bootstrap 5 UI</h6>
+                        <small class="text-muted">Fully responsive & modern design</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
